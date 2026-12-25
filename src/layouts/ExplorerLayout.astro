@@ -51,59 +51,62 @@ function isActive(href: string): boolean {
       name="description"
       content="Ein visuelles Entdeckungswerkzeug für den ZAMG Data Hub."
     />
-    <meta name="keywords" content="opendata,meteorological-data,zamg,geosphere,datahub" />
+    <meta
+      name="keywords"
+      content="opendata,meteorological-data,zamg,geosphere,datahub"
+    />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
     <nav
       class="navbar navbar-expand navbar-dark shadow-sm mb-5 d-print-none"
-      style="background-color: #702065;"
+      style="background-color: #702065"
     >
       <div class="container flex-wrap">
-        <a class="navbar-brand" href="/">🌈 ZAMG Data Hub Explorer</a>
+        <a class="navbar-brand" href="/">
+          🌈 ZAMG Data Hub Explorer
+        </a>
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav flex-wrap">
-            {
-              menuItems.map(({ href, label, childs }) => (
-                <li class:list={[{ dropdown: childs?.length }]}>
-                  <a
-                    href={href}
-                    data-bs-toggle={childs?.length ? "dropdown" : undefined}
-                    class:list={[
-                      "nav-link",
-                      {
-                        active:
-                          isActive(href) ||
-                          childs?.some(({ href }) => isActive(href)),
-                        "dropdown-toggle": childs?.length,
-                      },
-                    ]}
-                  >
-                    {label}
-                  </a>
-                  {childs?.length && (
-                    <ul class="dropdown-menu">
-                      {childs.map(({ href, label }) => (
-                        <li>
-                          <a
-                            class:list={[
-                              "dropdown-item",
-                              {
-                                active: isActive(href),
-                              },
-                            ]}
-                            href={href}
-                          >
-                            {label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))
-            }
+            {menuItems.map(({ href, label, childs }) => (
+              <li class:list={[{ dropdown: childs?.length }]}>
+                <a
+                  href={href}
+                  data-bs-toggle={childs?.length ? "dropdown" : undefined}
+                  class:list={[
+                    "nav-link",
+                    {
+                      active:
+                        isActive(href) ||
+                        childs?.some(({ href }) => isActive(href)),
+                      "dropdown-toggle": childs?.length,
+                    },
+                  ]}
+                >
+                  {label}
+                </a>
+                {childs?.length && (
+                  <ul class="dropdown-menu">
+                    {childs.map(({ href, label }) => (
+                      <li>
+                        <a
+                          class:list={[
+                            "dropdown-item",
+                            {
+                              active: isActive(href),
+                            },
+                          ]}
+                          href={href}
+                        >
+                          {label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       </div>

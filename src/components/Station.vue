@@ -187,13 +187,9 @@ const url = computed(
       end: new Date(String(params.end)).toISOString(),
     }),
 );
-const { isFetching, error, data } = useFetch(
-  refDebounced(
-    url,
-    400,
-  ),
-  { refetch: true },
-).json<StationGeoJSONSerializer>();
+const { isFetching, error, data } = useFetch(refDebounced(url, 400), {
+  refetch: true,
+}).json<StationGeoJSONSerializer>();
 
 const timestamps = computed(
   () => data.value?.timestamps.map((t) => new Date(t).getTime() / 1000) ?? [],

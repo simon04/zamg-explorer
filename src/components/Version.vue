@@ -1,8 +1,7 @@
 <template>
   <p>
     Version:
-    <time :datetime="buildDate">{{ buildDate }}</time
-    >,
+    <time :datetime="buildDate">{{ buildDate }}</time>,
     <a :href="href">
       <code>{{ buildVersion }}</code>
     </a>
