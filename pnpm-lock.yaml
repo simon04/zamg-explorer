@@ -24,8 +24,8 @@ importers:
         specifier: ^15.1.0
         version: 15.1.0(vue@3.5.48(typescript@5.9.3))
       '@vueuse/math':
-        specifier: ^12.7.0
-        version: 12.7.0(typescript@5.9.3)
+        specifier: ^15.1.0
+        version: 15.1.0(vue@3.5.48(typescript@5.9.3))
       astro:
         specifier: ^5.16.6
         version: 5.16.6(@types/node@25.0.3)(rollup@4.53.5)(typescript@5.9.3)
@@ -827,15 +827,15 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
-  '@vueuse/math@12.7.0':
-    resolution: {integrity: sha512-TeUnhbcy6jnhZLclp75HZwa0SOpwMx+QGAWTnkLp9AzBy1fXrWNF1OKJbEH2VKZ8XygDIcmtcJ79Ixv4PQ19Sg==}
+  '@vueuse/math@15.1.0':
+    resolution: {integrity: sha512-jPVxt8sONPNmH6uJaDPvJmShyhacsAiXn0nBBBzmrLt13IQeDzVdU5+m1qBCHBT29XlUM6blFHMH00rNMfFu5Q==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      vue: ^3.5.0
 
   '@vueuse/metadata@15.1.0':
     resolution: {integrity: sha512-yHKFelRTdQdp7vdjXXEw68Wh9v8OgyxWm1v1aHbGM6Z4qbqHhB6QgB8MTNB76pZYh22wPeALCdr8qjShlxPBHA==}
     engines: {node: '>=22'}
-
-  '@vueuse/shared@12.7.0':
-    resolution: {integrity: sha512-coLlUw2HHKsm7rPN6WqHJQr18WymN4wkA/3ThFaJ4v4gWGWAQQGK+MJxLuJTBs4mojQiazlVWAKNJNpUWGRkNw==}
 
   '@vueuse/shared@15.1.0':
     resolution: {integrity: sha512-JAbQLO+vOULt8MPR4oRbvstBuztTTMIX4LOfCGeBvp9JSgj5OppZDing3gKDrmlyUQvYYFSPIX4dxkfJgdsxWQ==}
@@ -3062,20 +3062,12 @@ snapshots:
       '@vueuse/shared': 15.1.0(vue@3.5.48(typescript@5.9.3))
       vue: 3.5.48(typescript@5.9.3)
 
-  '@vueuse/math@12.7.0(typescript@5.9.3)':
+  '@vueuse/math@15.1.0(vue@3.5.48(typescript@5.9.3))':
     dependencies:
-      '@vueuse/shared': 12.7.0(typescript@5.9.3)
+      '@vueuse/shared': 15.1.0(vue@3.5.48(typescript@5.9.3))
       vue: 3.5.48(typescript@5.9.3)
-    transitivePeerDependencies:
-      - typescript
 
   '@vueuse/metadata@15.1.0': {}
-
-  '@vueuse/shared@12.7.0(typescript@5.9.3)':
-    dependencies:
-      vue: 3.5.48(typescript@5.9.3)
-    transitivePeerDependencies:
-      - typescript
 
   '@vueuse/shared@15.1.0(vue@3.5.48(typescript@5.9.3))':
     dependencies:

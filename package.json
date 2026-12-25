@@ -18,7 +18,7 @@
     "@popperjs/core": "^2.11.8",
     "@vue/reactivity": "^3.5.48",
     "@vueuse/core": "^15.1.0",
-    "@vueuse/math": "^12.7.0",
+    "@vueuse/math": "^15.1.0",
     "astro": "^5.16.6",
     "bootstrap": "^5.3.9",
     "leaflet": "^1.9.4",
