@@ -19,7 +19,7 @@
     "@vue/reactivity": "^3.5.48",
     "@vueuse/core": "^15.1.0",
     "@vueuse/math": "^15.1.0",
-    "astro": "^5.16.6",
+    "astro": "^7.5.3",
     "bootstrap": "^5.3.9",
     "leaflet": "^1.9.4",
     "uplot": "^1.6.32",
