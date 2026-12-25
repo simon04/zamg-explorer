@@ -4,7 +4,7 @@
     <th>{{ parameter.name }}</th>
     <td>{{ parameter.long_name }}</td>
     <td>{{ parameter.unit }}</td>
-    <td>{{ parameter.desc }}</td>
+    <td>{{ parameter.description ?? parameter.desc }}</td>
   </tr>
 </template>
 
