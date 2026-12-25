@@ -8,14 +8,14 @@
 import { type Ref, onMounted, ref } from "vue";
 import type { StationMetadata } from "./openapi";
 import {
+  AttributionControl,
   CircleMarker,
-  Control,
-  Map,
+  LayersControl,
+  MaplairMap,
+  ScaleControl,
   TileLayer,
-  type LatLngBoundsLiteral,
-  type TileLayerOptions,
-} from "leaflet";
-import "leaflet/dist/leaflet.css";
+} from "maplair";
+import "maplair/styles.css";
 
 const props = defineProps<{
   dataset: string;
@@ -29,10 +29,12 @@ onMounted(() => {
 });
 
 function setupMap() {
-  const map = new Map(mapRef.value!, { attributionControl: false }).fitWorld();
-  new Control.Scale({ metric: true, imperial: false }).addTo(map);
-  new Control.Attribution({ prefix: false }).addTo(map);
-  new Control.Layers({
+  const map = new MaplairMap(mapRef.value!, {
+    attributionControl: false,
+  }).fitWorld();
+  new ScaleControl({ metric: true, imperial: false }).addTo(map);
+  new AttributionControl({ prefix: false }).addTo(map);
+  new LayersControl({
     "basemap.at": basemap(),
     "basemap.at HiDPI": basemap("bmaphidpi", "normal", "jpeg").addTo(map),
     "basemap.at Gelände": basemap("bmapgelaende", "grau", "jpeg"),
@@ -62,7 +64,7 @@ function setupMap() {
         .addTo(map)
         .getLatLng(),
     );
-  map.fitBounds(latlngs as unknown as LatLngBoundsLiteral);
+  map.fitBounds(latlngs);
 }
 
 function basemap(variant = "geolandbasemap", type = "normal", format = "png") {
@@ -80,7 +82,7 @@ function basemap(variant = "geolandbasemap", type = "normal", format = "png") {
       variant,
       type,
       format,
-    } as TileLayerOptions & { variant: string; type: string; format: string },
+    },
   );
 }
 

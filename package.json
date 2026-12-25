@@ -21,12 +21,11 @@
     "@vueuse/math": "^15.1.0",
     "astro": "^7.5.3",
     "bootstrap": "^5.3.9",
-    "leaflet": "^1.9.4",
+    "maplair": "^4.10.0",
     "uplot": "^1.6.32",
     "vue": "^3.5.48"
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.23",
     "prettier": "^3.10.3"
   }
 }
