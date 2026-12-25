@@ -36,8 +36,8 @@ importers:
         specifier: ^1.9.4
         version: 1.9.4
       uplot:
-        specifier: ^1.6.31
-        version: 1.6.31
+        specifier: ^1.6.32
+        version: 1.6.32
       vue:
         specifier: ^3.5.48
         version: 3.5.48(typescript@5.9.3)
@@ -2073,8 +2073,8 @@ packages:
     peerDependencies:
       browserslist: '>= 4.21.0'
 
-  uplot@1.6.31:
-    resolution: {integrity: sha512-sQZqSwVCbJGnFB4IQjQYopzj5CoTZJ4Br1fG/xdONimqgHmsacvCjNesdGDypNKFbrhLGIeshYhy89FxPF+H+w==}
+  uplot@1.6.32:
+    resolution: {integrity: sha512-KIMVnG68zvu5XXUbC4LQEPnhwOxBuLyW1AHtpm6IKTXImkbLgkMy+jabjLgSLMasNuGGzQm/ep3tOkyTxpiQIw==}
 
   vfile-location@5.0.3:
     resolution: {integrity: sha512-5yXvWDEgqeiYiBe1lbxYF7UMAIm/IcopxMHrMQDq3nvKcjPKIhZklUKL+AE7J7uApI4kwe2snsK+eI6UTj9EHg==}
@@ -4795,7 +4795,7 @@ snapshots:
       escalade: 3.2.0
       picocolors: 1.1.1
 
-  uplot@1.6.31: {}
+  uplot@1.6.32: {}
 
   vfile-location@5.0.3:
     dependencies:
