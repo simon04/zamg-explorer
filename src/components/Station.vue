@@ -152,8 +152,9 @@ tomorrow.setDate(tomorrow.getDate() + 1);
 
 const params = useUrlSearchParams("history");
 params.parameter ||=
-  props.parameters.find((p) => ["TL", "TTX", "T", "t"].includes(p.name))
-    ?.name || [];
+  props.parameters.find((p) =>
+    ["TL", "TTX", "T", "t", "tl", "tl_mittel"].includes(p.name),
+  )?.name || [];
 params.start ||= yesterday.toISOString().slice(0, "2006-01-02".length);
 params.end ||= tomorrow.toISOString().slice(0, "2006-01-02".length);
 
