@@ -2,8 +2,7 @@
 import {
   API,
   HISTORICAL_DATASETS,
-  type ParameterMetadataModel,
-  type StationMetadata,
+  type StationHistoricalMetadataModel,
 } from "../../components/openapi";
 import Station from "../../components/Station.vue";
 import ExplorerLayout from "../../layouts/ExplorerLayout.astro";
@@ -11,10 +10,7 @@ import ExplorerLayout from "../../layouts/ExplorerLayout.astro";
 const { dataset } = Astro.params;
 const url = API + "/station/historical/" + dataset + "/metadata";
 const response = await fetch(url);
-const {
-  stations,
-  parameters,
-}: { stations: StationMetadata[]; parameters: ParameterMetadataModel[] } =
+const { stations, parameters, end_time }: StationHistoricalMetadataModel =
   await response.json();
 
 stations.sort(
@@ -32,5 +28,6 @@ export function getStaticPaths() {
     dataset={String(dataset)}
     stations={stations}
     parameters={parameters}
+    endTime={end_time}
   />
 </ExplorerLayout>

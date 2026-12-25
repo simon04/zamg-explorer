@@ -143,20 +143,30 @@ const props = defineProps<{
   dataset: string;
   stations: StationMetadata[];
   parameters: ParameterMetadataModel[];
+  /** End of the available data, long ago for discontinued datasets */
+  endTime: string;
 }>();
 
-const yesterday = new Date();
-yesterday.setDate(yesterday.getDate() - 1);
-const tomorrow = new Date();
-tomorrow.setDate(tomorrow.getDate() + 1);
+const defaultEnd = new Date(
+  Math.min(Date.now(), Date.parse(props.endTime.slice(0, "2006-01-02".length))),
+);
+defaultEnd.setDate(defaultEnd.getDate() + 1);
+const defaultStart = new Date(defaultEnd);
+if (props.dataset.endsWith("-1y")) {
+  defaultStart.setFullYear(defaultStart.getFullYear() - 30);
+} else if (props.dataset.endsWith("-1m")) {
+  defaultStart.setFullYear(defaultStart.getFullYear() - 2);
+} else {
+  defaultStart.setDate(defaultStart.getDate() - 2);
+}
 
 const params = useUrlSearchParams("history");
 params.parameter ||=
   props.parameters.find((p) =>
     ["TL", "TTX", "T", "t", "tl", "tl_mittel"].includes(p.name),
   )?.name || [];
-params.start ||= yesterday.toISOString().slice(0, "2006-01-02".length);
-params.end ||= tomorrow.toISOString().slice(0, "2006-01-02".length);
+params.start ||= defaultStart.toISOString().slice(0, "2006-01-02".length);
+params.end ||= defaultEnd.toISOString().slice(0, "2006-01-02".length);
 
 const stations = computed({
   get: () =>
