@@ -77,7 +77,7 @@ function statistics(mode: Mode, parameter: GeoJSONFeatureParameter): string {
   }
   const timestamp =
     mode === "min" || mode === "max"
-      ? props.data.timestamps[nonNull.indexOf(value)]
+      ? props.data.timestamps[parameter.data.indexOf(value)]
       : "";
   const timestampString =
     timestamp &&
