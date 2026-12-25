@@ -7,18 +7,26 @@ on:
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
-# Allow this job to clone the repo and create a page deployment
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# Permissions are granted per job
+permissions: {}
+
+# Run one deployment at a time, without cancelling one in progress
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # to clone the repo
+      pages: read # for configure-pages
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 12
@@ -40,6 +48,10 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     name: Deploy
+    timeout-minutes: 10
+    permissions:
+      pages: write # to deploy to Pages
+      id-token: write # to verify the origin of the deployment
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
