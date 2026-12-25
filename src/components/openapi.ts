@@ -18,6 +18,7 @@ export const HISTORICAL_DATASETS = Object.freeze([
   "klima-v2-1d",
   "klima-v2-1h",
   "klima-v2-1m",
+  "klima-v2-1y",
   // "synop-v1-1h",
   "tawes-v1-10min",
 ]);
