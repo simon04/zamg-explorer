@@ -4,7 +4,7 @@
     <tr v-for="[dataset, k] in datasets">
       <th>
         {{ dataset }}
-        <template v-if="dataset.startsWith('/station/historical')">
+        <template v-if="hasPages(dataset)">
           <a
             class="ms-2 btn btn-sm btn-outline-secondary"
             :href="href(dataset, 'stations')"
@@ -27,13 +27,23 @@
 </template>
 
 <script setup lang="ts">
-import type { Dataset } from "./openapi";
+import { HISTORICAL_DATASETS, type Dataset } from "./openapi";
+
 const props = defineProps<{
   datasets: [string, Dataset][];
 }>();
 
+const prefix = "/station/historical/";
+
+function hasPages(key: string): boolean {
+  return (
+    key.startsWith(prefix) &&
+    HISTORICAL_DATASETS.includes(key.slice(prefix.length))
+  );
+}
+
 function href(key: string, page: string): string {
-  const dataset = key.slice("/station/historical/".length);
+  const dataset = key.slice(prefix.length);
   return `/${dataset}/${page}/`;
 }
 </script>
